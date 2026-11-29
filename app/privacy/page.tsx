@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <LegalPage
       tone="sage"
-      tag="Last updated 12 November 2026"
+      tag="Last updated 29 November 2026"
       title="Privacy"
       accentWord="policy."
       intro="What Forebytes collects, why, and the rights you have over it."
@@ -55,12 +55,16 @@ export default function Privacy() {
               </Item>
               <Item title="AR submissions (dish photos and scans)">
                 <p>When you submit a dish for AR, what happens depends on your phone. On a LiDAR iPhone, the scan is built and processed on the device; nothing but the finished 3D model ever leaves your phone. On any other iPhone, you submit a few guided photos instead: faces are blurred and location data is removed on your device. We upload that photo and, where your phone can make one, a copy with the background removed. The photo is then checked against the dish by Anthropic (confirming it&apos;s a genuine match and estimating its size), and the 3D model itself is built by Meshy. Every submission, from either path, is reviewed by a moderator before it goes live.</p>
-                <p>Submitted photos are not deleted automatically once moderation is complete, whether the submission is approved or rejected. If you would like yours removed, email {mail} and we will delete them. An approved 3D model is kept for as long as the dish listing it belongs to exists.</p>
+                <p>Submitted photos are not deleted automatically once moderation is complete, whether the submission is approved or rejected. If you would like yours removed, email {mail} and we will delete them. When you delete your account, the app also deletes your AR submission photos and your profile photo. An approved 3D model is kept for as long as the dish listing it belongs to exists.</p>
                 <p><b>Why:</b> to build and verify the AR model you&apos;re contributing. <b>Legal basis:</b> necessary to provide the feature you&apos;ve chosen to use.</p>
               </Item>
               <Item title="Social connections">
                 <p>Who you follow, who follows you, and (if your account is private) pending follow requests.</p>
                 <p><b>Why:</b> to build your feed and control who sees your activity. <b>Legal basis:</b> necessary to provide the service.</p>
+              </Item>
+              <Item title="Feedback">
+                <p>If you send us feedback from the app (Settings &gt; Send feedback), we store your message, the type you chose (such as a bug or an idea), your account id, your app version, your phone&apos;s operating system and version, and when you sent it. Our moderators get a notification that you sent feedback, which names you but doesn&apos;t include your message. Other users never see your feedback. It is deleted if you delete your account.</p>
+                <p><b>Why:</b> to fix problems and improve the app. <b>Legal basis:</b> our legitimate interest in keeping the app working and improving it.</p>
               </Item>
               <Item title="Device and notification data">
                 <p>A device token used to deliver push notifications, and your notification preferences (which kinds of notifications you want).</p>
@@ -111,7 +115,7 @@ export default function Privacy() {
           title: "Moderation",
           body: (
             <>
-              <p>When you report a dish, a restaurant someone added, or a cover photo, we store that report. A moderator reviewing it can see what was reported and who submitted it, so they can look into both sides of it.</p>
+              <p>When you report a dish, a restaurant someone added, a cover photo, or a review, we store that report. A moderator reviewing it can see what was reported, including the text of a reported review, and who posted it, so they can look into it. If a moderator removes a review, its text and any photo are taken down, but its star rating stays.</p>
               <p>AR submissions go through the same kind of review before they go live (see &quot;AR submissions&quot; above).</p>
             </>
           ),
@@ -121,7 +125,7 @@ export default function Privacy() {
           title: "How long we keep it",
           body: (
             <>
-              <p>We keep your account data for as long as your account exists. If you delete your account (Settings &gt; Delete Account), this is a genuine deletion, not a flag: your profile, ratings, reviews, and personal data are removed from our database, not merely hidden.</p>
+              <p>We keep your account data for as long as your account exists. If you delete your account (Settings &gt; Delete Account), this is a genuine deletion, not a flag: your profile, ratings, reviews, and personal data are removed from our database, not merely hidden. If you signed in with Apple, we also revoke Forebytes&apos; access with Apple.</p>
               <p>One exception, by design: if you contributed a restaurant, a dish, a menu item, or a photo, that content stays on the platform after your account is deleted, with your name disconnected from it. Those contributions describe real restaurants that exist independently of you, and other people&apos;s reviews and the app&apos;s own data depend on them still being there. Your personal connection to that contribution is removed; the contribution itself is not.</p>
             </>
           ),
