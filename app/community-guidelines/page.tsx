@@ -20,12 +20,12 @@ export default function CommunityGuidelines() {
         {
           id: "wrong",
           title: "If something's wrong",
-          body: <p>Every dish, restaurant, review, and profile has a way to report it. Content that receives multiple reports is automatically hidden while it&apos;s looked into. If you&apos;d rather not see or be seen by a specific person, you can block them from your profile or theirs. Blocking is mutual: once blocked, neither of you can follow, message, or see each other&apos;s activity, though a blocked person&apos;s existing reviews stay visible on the restaurant or dish they wrote about, since removing them would also mean changing that restaurant&apos;s average rating for everyone else.</p>,
+          body: <p>You can report dishes, reviews, cover photos, and restaurants that diners have added. Dishes and cover photos reported by several people are automatically hidden while they&apos;re looked into. Reviews are never hidden automatically. If you&apos;d rather not see or be seen by a specific person, you can block them from your profile or theirs. Blocking is mutual: once blocked, neither of you can follow, message, or see each other&apos;s activity, though a blocked person&apos;s existing reviews stay visible on the restaurant or dish they wrote about, since removing them would also mean changing that restaurant&apos;s average rating for everyone else.</p>,
         },
         {
           id: "enforcement",
           title: "Enforcement",
-          body: <p>Repeated or serious violations can result in content being removed or an account being suspended. Reported content is automatically hidden once it receives enough reports, and we review flagged content as we&apos;re able to. We don&apos;t yet have a dedicated moderation team with a published response-time commitment, so this is a genuine effort, not a guaranteed turnaround time.</p>,
+          body: <p>Repeated or serious violations can result in content being removed or an account being suspended. Dishes and cover photos reported by several people are automatically hidden while they&apos;re looked into. We review flagged content as we&apos;re able to. We don&apos;t yet have a dedicated moderation team with a published response-time commitment, so this is a genuine effort, not a guaranteed turnaround time.</p>,
         },
       ]}
     />
