@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { SIGNUP } from "@/lib/beta";
 
 type State = "idle" | "loading" | "done" | "error";
 
@@ -42,7 +43,8 @@ export default function WaitlistForm() {
     <>
       {/* Always in the page, so screen readers reliably announce the confirmation when it appears. */}
       <div ref={done} role="status" tabIndex={-1} className={state === "done" ? "font-heading text-[32px]" : "sr-only"}>
-        {state === "done" ? "You're on the list. Talk soon." : ""}
+        {state === "done" ? SIGNUP.done : ""}
+        {state === "done" && SIGNUP.doneNote && <span className="font-body mt-3 block text-[17px] font-bold">{SIGNUP.doneNote}</span>}
       </div>
       {state !== "done" && (
         <form onSubmit={onSubmit} className="flex flex-wrap justify-center gap-2.5" noValidate={false}>
@@ -62,7 +64,7 @@ export default function WaitlistForm() {
           {/* honeypot */}
           <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
           <button type="submit" disabled={state === "loading"} className="btn !bg-bg !text-accent-900 hover:!bg-accent-100 !px-7 !py-3.5 !text-[17px]">
-            {state === "loading" ? "Joining…" : "Join the waitlist"}
+            {state === "loading" ? SIGNUP.pending : SIGNUP.submit}
           </button>
           {state === "error" && <p id="wl-error" role="alert" className="basis-full text-[19px] font-bold">{error}</p>}
         </form>

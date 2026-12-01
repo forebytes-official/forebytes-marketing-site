@@ -6,6 +6,7 @@ import AppScreen from "@/components/app-ui/AppScreen";
 import { useScreenData } from "@/components/app-ui/ShowcaseProvider";
 import { DishScreen } from "@/components/app-ui/screens";
 import { registerGsap, prefersReducedMotion } from "@/lib/gsap";
+import { SIGNUP } from "@/lib/beta";
 
 const FLIP_WORDS = ["bite", "buy", "try", "rate", "byte", "share", "write"];
 
@@ -111,7 +112,7 @@ export default function Hero() {
           Find restaurants nearby, browse menus with prices and nutrition, then place the dish on your actual table in AR before you order.
         </p>
         <div className="fade-up mt-8 flex flex-wrap gap-3" style={{ animationDelay: "1.35s" }}>
-          <a href="#join" className="btn btn-primary !text-bg !px-[30px] !py-4 !text-lg">Join the waitlist</a>
+          <a href="#join" className="btn btn-primary !text-bg !px-[30px] !py-4 !text-lg">{SIGNUP.cta}</a>
           <a href="#how" className="btn btn-secondary !px-[30px] !py-4 !text-lg !text-text">See how it works</a>
         </div>
       </div>

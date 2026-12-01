@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MotionToggle from "@/components/MotionToggle";
+import { SIGNUP } from "@/lib/beta";
 
 const pill = "!text-text font-semibold text-[15px] min-h-9 items-center px-1.5 whitespace-nowrap";
 
@@ -33,7 +34,7 @@ export default function Nav() {
           About
         </Link>
         <a href={h("#join")} className="btn btn-primary !text-bg whitespace-nowrap">
-          Get early access
+          {SIGNUP.navCta}
         </a>
       </nav>
     </header>

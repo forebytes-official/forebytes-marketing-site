@@ -1,3 +1,5 @@
+import { BETA } from "@/lib/beta";
+import { INVITE_SENDER, INVITE_SUBJECT, inviteHtml, inviteText } from "@/lib/beta-invite";
 import { SITE } from "@/lib/site";
 import { activeSocials, type Social } from "@/lib/socials";
 
@@ -70,25 +72,30 @@ ${p("<i>P.S. What&rsquo;s the one dish in Dublin you&rsquo;d tell everyone to or
 }
 
 /**
- * Send the welcome email through Brevo's transactional API. Replies go to support, so "reply to
- * unsubscribe" (and the P.S.) reach a person. Optional like the team alert: with no BREVO_API_KEY it
+ * Send the signup email through Brevo's transactional API: the TestFlight invite during the beta,
+ * otherwise the welcome email. Replies reach a person (hello@ for the invite, support for the welcome). Optional like the team alert: with no BREVO_API_KEY it
  * does nothing. Failures throw so the caller can log them; the caller must never let this fail the signup.
  */
-export async function sendWelcomeEmail(email: string): Promise<void> {
+export async function sendWelcomeEmail(email: string, beta: boolean = BETA.open): Promise<void> {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) return;
 
-  const from = process.env.WAITLIST_NOTIFY_FROM ?? "noreply@forebytes.com";
+  // The invite always comes from hello@: WAITLIST_NOTIFY_FROM is the no-reply sender, and testers are asked to reply.
+  const message = beta
+    ? { sender: INVITE_SENDER, replyTo: { email: INVITE_SENDER.email }, subject: INVITE_SUBJECT, textContent: inviteText(), htmlContent: inviteHtml() }
+    : {
+        sender: { name: "Forebytes", email: process.env.WAITLIST_NOTIFY_FROM ?? "noreply@forebytes.com" },
+        replyTo: { email: support },
+        subject: WELCOME_SUBJECT,
+        textContent: welcomeText(),
+        htmlContent: welcomeHtml(),
+      };
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      sender: { name: "Forebytes", email: from },
-      replyTo: { email: support },
+      ...message,
       to: [{ email }],
-      subject: WELCOME_SUBJECT,
-      textContent: welcomeText(),
-      htmlContent: welcomeHtml(),
     }),
   });
   if (!res.ok) throw new Error(`Brevo welcome email failed: ${res.status}`);

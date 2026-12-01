@@ -8,6 +8,7 @@ import { registerGsap } from "@/lib/gsap";
 import { SITE } from "@/lib/site";
 import SocialIcons from "@/components/SocialIcons";
 import MotionToggle from "@/components/MotionToggle";
+import { SIGNUP } from "@/lib/beta";
 
 const LETTERS = ["F", "o", "r", "e", "b", "y", "t", "e", "s", "."];
 
@@ -72,7 +73,7 @@ export function FooterFull() {
             <b className="text-bg">Product</b>
             <a href="#how" className="foot-link">How it works</a>
             <Link href="/features" className="foot-link">Features</Link>
-            <a href="#join" className="foot-link">Waitlist</a>
+            <a href="#join" className="foot-link">{SIGNUP.footerLink}</a>
           </div>
           <div className={col}>
             <b className="text-bg">Company</b>

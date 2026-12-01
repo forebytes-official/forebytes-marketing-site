@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { FooterCompact } from "@/components/Footer";
+import { SIGNUP } from "@/lib/beta";
 
 const COPY = {
   dish: {
@@ -56,7 +57,7 @@ export default function ShareLanding({ kind, preview }: { kind: keyof typeof COP
           </h1>
           <p className="lede mt-7 max-w-[30em]">{COPY[kind].body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/#join" className="btn btn-primary !px-[30px] !py-4 !text-lg !text-bg">Join the waitlist</Link>
+            <Link href="/#join" className="btn btn-primary !px-[30px] !py-4 !text-lg !text-bg">{SIGNUP.cta}</Link>
             <Link href="/#how" className="btn btn-secondary !px-[30px] !py-4 !text-lg !text-text">See how it works</Link>
           </div>
         </div>
