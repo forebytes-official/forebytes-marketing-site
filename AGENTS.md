@@ -128,6 +128,11 @@ is chosen, the loading and empty states, and how to test: `docs/live-phones.md`.
 
 ### Waitlist
 
+**December 2026 beta:** `lib/beta.ts` switches the signup between beta and waitlist. While `BETA.open` is
+true, the signup wording invites people to test and the signup email is the TestFlight invite
+(`lib/beta-invite.ts`, sent from hello@forebytes.com). Set it to false when the beta ends. The Privacy
+Policy's "Website waitlist" item still describes the waitlist; the founders need to update it.
+
 `WaitlistForm` posts to `/api/waitlist`: honeypot, in-memory rate limit, server-side validation
 (`lib/waitlist.ts`), then `lib/waitlist-store.ts`. Production writes to the Supabase `waitlist` table
 through PostgREST with the service role key; local dev falls back to `data/waitlist.jsonl`. In

@@ -8,6 +8,7 @@ import FeaturesList from "@/components/home/FeaturesList";
 import Reveal from "@/components/Reveal";
 import { FEATURES } from "@/lib/features-data";
 import { SITE } from "@/lib/site";
+import { SIGNUP } from "@/lib/beta";
 
 export const metadata: Metadata = pageMeta({
   title: "Features",
@@ -74,7 +75,7 @@ export default function Features() {
             Ready to see it for yourself?
           </Reveal>
           <Reveal className="mt-8 flex flex-wrap gap-3" delay={120}>
-            <Link href="/#join" className="btn btn-primary !px-[30px] !py-4 !text-lg !text-bg">Join the waitlist</Link>
+            <Link href="/#join" className="btn btn-primary !px-[30px] !py-4 !text-lg !text-bg">{SIGNUP.cta}</Link>
             <Link href="/#how" className="btn btn-secondary !px-[30px] !py-4 !text-lg !text-text">See how it works</Link>
           </Reveal>
           <Reveal as="p" delay={200} className="mt-10 max-w-[34em] text-sm leading-normal opacity-70">
